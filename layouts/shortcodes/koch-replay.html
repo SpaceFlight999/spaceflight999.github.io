@@ -1,0 +1,18 @@
+{{ $cases := hugo.Data.kochReplay }}
+<section id="koch-replay" class="koch-replay" aria-label="桌面任务推演" data-cases="{{ $cases | jsonify }}">
+  <div class="replay-heading"><strong>桌面推演</strong>
+    <label class="js-only">起始库存 <select aria-label="起始库存">{{ range $i, $case := $cases }}<option value="{{ $i }}">{{ $case.title }}</option>{{ end }}</select></label>
+  </div>
+  <p>任务卡要红、黄各一块，蓝、绿各两块。翻一步，看取料位和目标位如何变化。</p>
+  <div class="replay-interactive" hidden>
+    <div class="replay-board"></div>
+    <div class="replay-steps">
+      <button type="button" data-back aria-label="上一步">←</button>
+      <input type="range" min="0" value="0" step="1" aria-label="推演步骤">
+      <button type="button" data-forward aria-label="下一步">→</button>
+    </div>
+    <output aria-live="polite"></output>
+  </div>
+  <details><summary>查看原始摆法的完整顺序</summary><ol>{{ range (index $cases 0).moves }}<li>{{ .source }} → {{ .target }} · {{ index (dict "red" "红" "blue" "蓝" "yellow" "黄" "green" "绿") .color }}块</li>{{ end }}</ol></details>
+</section>
+<script defer src="/koch-replay.js"></script>

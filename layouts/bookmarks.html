@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="inner-page"><div class="reading-width">
+  <header class="page-intro"><p class="hand" lang="en">Between the pages</p><h1>我的书签</h1></header>
+  <p id="bookmark-empty">在作品或手记里点「夹一枚书签」，下次就能从读到的地方接着看。</p>
+  <div id="bookmark-list">
+    {{ range (where site.RegularPages "Section" "in" (slice "journal" "projects")).ByDate.Reverse }}
+      <article data-page-id="{{ .File.Path }}" hidden>
+        <div><small>{{ .Params.category }} · <span></span></small><h2><a href="{{ partial "page-path.html" . }}?resume=1">{{ .Title }}</a></h2></div>
+        <button type="button" aria-label="移除《{{ .Title }}》的书签">移除</button>
+      </article>
+    {{ end }}
+  </div>
+  <p class="bookmark-note" role="status"></p><a class="ink-link" href="/archive.html">去归档挑一篇 →</a>
+</div></section>
+{{ end }}

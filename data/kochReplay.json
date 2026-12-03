@@ -1,0 +1,116 @@
+[
+  {
+    "title": "原始摆法",
+    "inventory": {
+      "S1": [
+        "red",
+        "blue"
+      ],
+      "S2": [
+        "yellow",
+        "green"
+      ],
+      "S3": [
+        "blue"
+      ],
+      "S4": [
+        "green"
+      ]
+    },
+    "counts": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 1,
+      "T4": 2
+    },
+    "moves": [
+      {
+        "source": "S3",
+        "target": "T2",
+        "color": "blue"
+      },
+      {
+        "source": "S1",
+        "target": "T2",
+        "color": "blue"
+      },
+      {
+        "source": "S2",
+        "target": "T4",
+        "color": "green"
+      },
+      {
+        "source": "S1",
+        "target": "T1",
+        "color": "red"
+      },
+      {
+        "source": "S2",
+        "target": "T3",
+        "color": "yellow"
+      },
+      {
+        "source": "S4",
+        "target": "T4",
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "title": "交换 S1 上下层",
+    "inventory": {
+      "S1": [
+        "blue",
+        "red"
+      ],
+      "S2": [
+        "yellow",
+        "green"
+      ],
+      "S3": [
+        "blue"
+      ],
+      "S4": [
+        "green"
+      ]
+    },
+    "counts": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 1,
+      "T4": 2
+    },
+    "moves": [
+      {
+        "source": "S3",
+        "target": "T2",
+        "color": "blue"
+      },
+      {
+        "source": "S1",
+        "target": "T1",
+        "color": "red"
+      },
+      {
+        "source": "S2",
+        "target": "T4",
+        "color": "green"
+      },
+      {
+        "source": "S1",
+        "target": "T2",
+        "color": "blue"
+      },
+      {
+        "source": "S2",
+        "target": "T3",
+        "color": "yellow"
+      },
+      {
+        "source": "S4",
+        "target": "T4",
+        "color": "green"
+      }
+    ]
+  }
+]

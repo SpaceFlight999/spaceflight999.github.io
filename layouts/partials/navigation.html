@@ -1,0 +1,9 @@
+<nav class="main-nav" id="site-nav" aria-label="主导航">
+<a href="/index.html" data-nav="home">首页</a>
+<details class="nav-group"><summary>作品</summary><div class="nav-panel"><a href="/index.html#projects" data-nav="projects">纵览项目</a><a href="/projects/index.html#repositories">全部公开仓库</a>{{ range (where site.RegularPages "Section" "projects").ByWeight }}<a href="{{ partial "page-path.html" . }}">{{ .Title }}</a>{{ end }}</div></details>
+<details class="nav-group"><summary>手记</summary><div class="nav-panel"><a href="/index.html#recent" data-nav="recent">新近写下</a><a href="/archive.html" data-nav="archive">按年归档</a><a href="/categories.html">分栏阅读</a><a href="/tags/index.html">标签索引</a><a href="/search.html">全文搜索</a></div></details>
+<details class="nav-group nav-gallery"><summary>图集</summary><div class="nav-panel"><a href="/pictures.html">浏览全部画作</a><a href="/pictures.html#darkroom">进入显影室</a></div></details>
+<details class="nav-group"><summary>书桌</summary><div class="nav-panel"><a href="/bookmarks.html">我的书签</a><a href="/apps.html">工具与资源</a><a href="/dashboard.html">站点仪表盘</a><a href="/desk.html">写作台</a><a href="/directory.html">全站地图</a></div></details>
+<details class="nav-group"><summary>关于</summary><div class="nav-panel"><a href="/about.html" data-nav="about">关于我 · 写信的人</a><a href="{{ site.Params.github }}">我的 GitHub ↗</a><a href="/index.xml">RSS 订阅</a></div></details>
+<button class="theme-switch js-only" type="button" aria-label="切换阅读配色" title="切换阅读配色">◐</button><button class="icon-button js-only" id="open-search" type="button" aria-label="搜索作品或手记" title="搜索（/）"><svg class="icon"><use href="#i-search"/></svg></button>
+</nav>

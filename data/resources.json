@@ -1,0 +1,38 @@
+[
+  {
+    "name": "MIMIR 十分钟演示",
+    "group": "本站作品",
+    "url": "/demos/mimir.html",
+    "note": "概述、核心场景与项目总结可以连播，也可以分章观看。"
+  },
+  {
+    "name": "Vela 桌面推演",
+    "group": "本站作品",
+    "url": "/projects/koch.html#koch-replay",
+    "note": "换一种摆法，逐步推演六块积木的取放次序。"
+  },
+  {
+    "name": "GitHub",
+    "group": "开发",
+    "url": "https://github.com/SpaceFlight999",
+    "note": "公开仓库、项目说明与版本记录。"
+  },
+  {
+    "name": "Hugo 文档",
+    "group": "建站",
+    "url": "https://gohugo.io/documentation/",
+    "note": "内容组织、模板与静态发布。"
+  },
+  {
+    "name": "MDN Web Docs",
+    "group": "开发",
+    "url": "https://developer.mozilla.org/zh-CN/",
+    "note": "浏览器接口、样式与无障碍参考。"
+  },
+  {
+    "name": "Hugo 主题目录",
+    "group": "建站",
+    "url": "https://themes.gohugo.io/",
+    "note": "查找可复用的博客和图集主题。"
+  }
+]

@@ -1,0 +1,17 @@
+{{ $frames := slice
+  (slice "approach" 680 383 "夹爪靠近取料位" "接近取料")
+  (slice "carry" 680 383 "夹住方块横移到目标位" "夹持横移")
+  (slice "release" 680 383 "夹爪在工位放下方块" "放置与释放") }}
+{{ if eq (.Get 0) "vision" }}
+  {{ $frames = slice
+    (slice "inventory" 408 298 "托座和每层积木周围叠加了绿色识别框" "全局相机 · 逐层识别库存")
+    (slice "wrist-camera" 640 359 "腕部相机近距离拍到四张彩纸的颜色与手写数字" "腕部相机 · 近看任务卡") }}
+{{ end }}
+<div class="vela-photos vela-{{ .Get 0 }}">
+  {{ range $frames }}
+    <figure>
+      <img src="/assets/images/vela/{{ index . 0 }}.webp" width="{{ index . 1 }}" height="{{ index . 2 }}" loading="lazy" alt="{{ index . 3 }}">
+      <figcaption>{{ index . 4 }}</figcaption>
+    </figure>
+  {{ end }}
+</div>

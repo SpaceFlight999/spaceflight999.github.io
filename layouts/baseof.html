@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#33444a">
+  <meta name="description" content="{{ or .Description site.Params.description }}">
+  <title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.subtitle }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <link rel="icon" href="/assets/post.svg" type="image/svg+xml">
+  {{ if .IsHome }}<link rel="preload" as="image" href="/assets/images/scene/land.webp" fetchpriority="high">{{ end }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
+  <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/explore.css">
+  <script src="/theme.js"></script>
+  <script defer src="/assets/vendor/fuse.min.js"></script>
+  {{ if eq .Layout "gallery" }}<link rel="stylesheet" href="/assets/vendor/photoswipe.css"><script defer src="/assets/vendor/photoswipe.min.js"></script>{{ end }}
+  <script defer src="/assets/vendor/anime.umd.min.js"></script>
+  {{ if .IsHome }}<script defer src="/wallpaper.js"></script>{{ end }}
+  <script defer src="/journal.js"></script><script defer src="/explore.js"></script>
+  <script defer src="/music.js"></script><script defer src="/pointer.js"></script>
+  {{ if or (in (slice "projects" "journal") .Section) (eq .Layout "bookmarks") }}<script defer src="/reader.js"></script>{{ end }}
+</head>
+<body class="{{ if .IsHome }}home-page scene-idle{{ else }}paper-header{{ end }}">
+  {{ partial "symbols.html" . }}
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><div class="masthead page-width">
+    <a class="brand" href="/index.html" aria-label="{{ site.Title }}，首页">
+      <svg class="brand-quill" aria-hidden="true"><use href="#i-quill"/></svg>
+      <span class="brand-type"><strong>{{ site.Title }}</strong><small lang="en">A personal journal</small></span>
+    </a>
+    <button type="button" id="menu-switch" aria-expanded="false" aria-controls="site-nav">栏目 ☰</button>{{ partial "navigation.html" . }}
+  </div></header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer"><div class="page-width">
+    <a class="footer-name" href="/index.html">{{ site.Title }}</a>
+    <a class="hand" href="{{ site.Params.github }}" lang="en">SpaceFlight999</a>
+    <a href="/directory.html">全站地图</a><a href="/privacy.html">隐私</a><a href="/index.xml">RSS</a><a class="footer-about" href="{{ partial "page-path.html" (site.GetPage "/about") }}">关于小站</a>
+  </div></footer>
+  {{ partial "search.html" . }}
+  {{ partial "listening.html" . }}
+</body>
+</html>

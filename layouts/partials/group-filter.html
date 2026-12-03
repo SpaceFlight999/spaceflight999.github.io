@@ -1,0 +1,1 @@
+{{ $names := slice }}{{ range . }}{{ $names = $names | append .group }}{{ end }}<div class="filters tool-filter js-only" aria-label="按分组浏览"><button type="button" data-show="" aria-pressed="true">全部</button>{{ range uniq $names }}<button type="button" data-show="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}</div>

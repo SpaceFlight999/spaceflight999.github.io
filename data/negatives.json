@@ -1,0 +1,18 @@
+[
+  {
+    "file": "stationery/glass-platform.webp",
+    "name": "空站台"
+  },
+  {
+    "file": "stationery/night-beacon.webp",
+    "name": "夜航灯"
+  },
+  {
+    "file": "stationery/darkroom-trays.webp",
+    "name": "暗房一角"
+  },
+  {
+    "file": "stationery/fog-ferry.webp",
+    "name": "雾中渡船"
+  }
+]

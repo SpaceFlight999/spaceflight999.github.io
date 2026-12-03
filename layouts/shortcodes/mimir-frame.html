@@ -1,0 +1,8 @@
+{{ $src := printf "/assets/images/mimir/%s.webp" (.Get "name") }}
+{{ $stamp := .Get "time" }}
+{{ $parts := split $stamp ":" }}
+{{ $seconds := add (mul 60 (int (strings.TrimLeft "0" (index $parts 0)))) (int (default "0" (strings.TrimLeft "0" (index $parts 1)))) }}
+<figure class="work-plate mimir-still">
+  <a href="{{ $src }}" aria-label="放大查看：{{ .Get "alt" }}"><img src="{{ $src }}" width="1440" height="810" loading="lazy" decoding="async" alt="{{ .Get "alt" }}"></a>
+  <figcaption><span>{{ .Get "caption" }}</span><a href="/demos/mimir.html?t={{ $seconds }}" aria-label="从 {{ $stamp }} 观看演示">▶ {{ $stamp }}</a></figcaption>
+</figure>

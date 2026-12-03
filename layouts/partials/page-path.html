@@ -1,0 +1,5 @@
+{{- /* Hugo's relativeURLs pass resolves this site-root path from the output file. */ -}}
+{{- $base := (urls.Parse site.BaseURL).Path -}}
+{{- $path := printf "/%s" (strings.TrimPrefix "/" (strings.TrimPrefix $base .RelPermalink)) -}}
+{{- if strings.HasSuffix $path "/" }}{{ $path = print $path "index.html" }}{{ end -}}
+{{- return $path -}}

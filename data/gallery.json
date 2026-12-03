@@ -1,0 +1,34 @@
+[
+  {
+    "name": "暮色里的渡口",
+    "file": "stationery/harbor-evening.webp",
+    "w": 832,
+    "h": 466,
+    "group": "港城",
+    "caption": "岸边亮起了灯，对岸的港城倒映在水里。"
+  },
+  {
+    "name": "分拣室的午后",
+    "file": "stationery/sorting-hall.webp",
+    "w": 832,
+    "h": 466,
+    "group": "案头",
+    "caption": "阳光穿过高窗，落在一排排邮件格和木桌上。"
+  },
+  {
+    "name": "雨停在石阶上",
+    "file": "stationery/rain-garden.webp",
+    "w": 832,
+    "h": 466,
+    "group": "港城",
+    "caption": "湿石阶旁，紫花攀过庭院的拱门。"
+  },
+  {
+    "name": "山路上的一缕白烟",
+    "file": "stationery/hillside-train.webp",
+    "w": 832,
+    "h": 466,
+    "group": "途中",
+    "caption": "列车沿山坡驶过，河湾映着傍晚的云。"
+  }
+]

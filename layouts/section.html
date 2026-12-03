@@ -1,0 +1,2 @@
+{{ define "main" }}{{ partial "collection.html" (dict "page" . "items" .RegularPages) }}
+{{ if eq .Section "projects" }}{{ partial "repositories.html" . }}{{ end }}{{ end }}

@@ -1,0 +1,17 @@
+<section id="repositories" class="repo-catalog" aria-labelledby="repo-title" data-profile="{{ site.Params.github }}">
+  <header class="repo-masthead">
+    <div class="page-width archive-width">
+      <h2 id="repo-title">全部公开仓库</h2>
+      <a href="{{ site.Params.github }}?tab=repositories">SpaceFlight999 的 GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <div class="page-width archive-width repo-directory">
+    <div class="repo-tools js-only">
+      <label for="repo-query">查找仓库</label>
+      <input id="repo-query" type="search" placeholder="仓库名或编程语言">
+      <button type="button">从 GitHub 更新 <span aria-hidden="true">↻</span></button>
+    </div>
+    <p class="repo-status" role="status">随站收录的公开仓库</p>
+    <ul>{{ range hugo.Data.repositories }}<li><a href="{{ site.Params.github }}/{{ .name }}">{{ .name }}</a><small>{{ .language }} · <time>{{ .updated }}</time>{{ if .fork }} · Fork{{ end }}</small></li>{{ end }}</ul>
+  </div>
+</section><script defer src="/repositories.js"></script>

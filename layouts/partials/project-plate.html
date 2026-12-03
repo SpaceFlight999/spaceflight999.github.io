@@ -1,0 +1,22 @@
+{{ $project := .project }}
+{{ if eq $project.Params.plate "koch" }}
+<figure class="work-plate vela-cover">
+  {{ if .showCover }}
+  <img src="/assets/images/vela/workbench.webp" width="1200" height="900" loading="lazy" alt="从机械臂后方看向演示台。彩色方块叠在左侧托座上，右侧四个工位各铺一张手写任务卡。">
+  <figcaption>Vela 的演示台。左手边取料，右手边按卡片分料。</figcaption>
+  {{ else }}
+  <img src="/assets/images/vela/stack-detail.webp" width="755" height="581" alt="接料区近景。蓝色和粉色方块各叠两层，落在各自的任务卡上。">
+  <figcaption>接料区实拍。纸卡标出工位，第一块积木也是第二块的落点。</figcaption>
+  {{ end }}
+</figure>
+{{ else if eq $project.Params.plate "mimir" }}
+{{ if .showCover }}
+<figure class="work-plate">
+  <img src="/assets/images/mimir-end-card.webp" width="1920" height="1080" loading="lazy" alt="MIMIR 片尾，蓝底上有星轨图案和一行字：让目标有依据，让行动能继续。">
+</figure>
+{{ else }}
+<figure class="work-plate"><img class="mimir-frame" src="/assets/images/mimir-research.jpg" width="1600" height="810" loading="lazy" alt="MIMIR 研究工作区，左侧列出研究、论文和文稿，右侧输入研究问题。"><figcaption>MIMIR 场景演示中的研究工作区。</figcaption></figure>
+{{ end }}
+{{ else }}{{ with $project.Params.image }}
+<figure class="work-plate"><img src="{{ printf "/%s" (strings.TrimPrefix "/" .) }}" loading="lazy" alt="{{ $project.Params.alt }}"></figure>
+{{ end }}{{ end }}

@@ -1,0 +1,8 @@
+{{ define "main" }}<section class="inner-page"><div class="page-width">
+<header class="page-intro"><p class="hand" lang="en">The picture room</p><h1>图集与暗房</h1><p>点开一幅画，可以放大端详。往下是可以亲手擦亮的暗房。</p></header>
+{{ partial "group-filter.html" hugo.Data.gallery }}
+<div class="gallery-grid" id="gallery">{{ range hugo.Data.gallery }}<a class="gallery-print" data-group="{{ .group }}" href="/assets/images/{{ .file }}" data-width="{{ .w }}" data-height="{{ .h }}"><figure><img width="{{ .w }}" height="{{ .h }}" src="/assets/images/{{ .file }}" alt="{{ .caption }}" loading="lazy"><figcaption><strong>{{ .name }}</strong><span>{{ .group }}</span></figcaption></figure></a>{{ end }}</div>
+<section class="studio" id="darkroom"><div><p class="hand" lang="en">In the darkroom</p><h2>显影室</h2><p>在画面上移动，看看像素下面的笔触。按住拖动，就能留下擦过的痕迹。</p><label>底片 <select id="dark-slide">{{ range hugo.Data.negatives }}<option value="./assets/images/{{ .file }}">{{ .name }}</option>{{ end }}</select></label>
+<div class="tool-actions"><button id="reveal-all" type="button">显影整幅</button><button id="reveal-reset" type="button">复原底片</button></div></div>
+<div class="negative">{{ with index hugo.Data.negatives 0 }}<img src="/assets/images/{{ .file }}" alt="{{ .name }}">{{ end }}<canvas hidden aria-hidden="true"></canvas></div></section>
+</div></section>{{ end }}

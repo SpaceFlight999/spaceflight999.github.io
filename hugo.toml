@@ -1,0 +1,33 @@
+baseURL = "https://spaceflight999.github.io/"
+title = "花间尺素"
+locale = "zh-CN"
+defaultContentLanguage = "zh"
+timeZone = "Asia/Shanghai"
+hasCJKLanguage = true
+relativeURLs = true
+uglyURLs = true
+publishDir = "docs"
+[taxonomies]
+  tag = "tags"
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[minify]
+  minifyOutput = true
+
+[params]
+  musicTitle = "Dreamy & Gentle Version"
+  authorIntro = "我喜欢琢磨东西怎样运转。有时为程序里绕远的一步画上半页草图，有时为动画里一小段停顿，把进度条拨回去。过几天还惦记的事，我就写在这里。"
+  subtitle = "Letters in Bloom"
+  description = "一本慢慢添页的个人手记。这里收着做过的项目、途中碰见的问题，以及偶尔想寄出的一封信。"
+  github = "https://github.com/SpaceFlight999"
+
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "assets"
+  target = "static/assets"

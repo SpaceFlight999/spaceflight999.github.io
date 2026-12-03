@@ -1,0 +1,30 @@
+{{ define "main" }}
+<article class="inner-page author-page">
+  <div class="page-width about-layout">
+    <div class="about-letter">
+      <header class="page-intro author-identity">
+        <img class="author-avatar" src="/assets/images/violet-avatar.webp" width="104" height="104" alt="小站头像，正面的薇尔莉特水彩肖像。">
+        <h1>{{ .Title }}</h1>
+      </header>
+      <p class="about-lead">{{ site.Params.authorIntro }}</p>
+      <div class="prose">{{ .Content }}</div>
+      <nav class="author-addresses" aria-label="作者的其他入口">
+        <a class="ink-link" href="{{ site.Params.github }}">我的 GitHub ↗</a>
+        <a class="ink-link" href="/index.xml">订阅来信 ↗</a>
+      </nav>
+    </div>
+    <figure class="about-picture about-print">
+      {{ $letter := site.GetPage "/journal/violet" }}
+      <img src="/assets/images/stationery/authors-desk.webp" width="1024" height="508" alt="窗光下的手稿、旧册和一枝干花。">
+      <figcaption>从书桌上拾起的一页。{{ with $letter }}<a href="{{ partial "page-path.html" . }}">读这封手记 →</a>{{ end }}</figcaption>
+    </figure>
+  </div>
+  <div class="page-width about-postscript">
+    {{ with first 2 (where site.RegularPages "Section" "journal").ByDate.Reverse }}
+      <div class="about-post-heading"><h2>最近的手记</h2><a class="ink-link" href="/archive.html">翻阅归档 →</a></div>
+      <ul>{{ range . }}<li><a href="{{ partial "page-path.html" . }}"><span>{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></a></li>{{ end }}</ul>
+    {{ end }}
+    <details><summary>关于本站的图文</summary><p class="site-note">风景和手记插图是为小站生成的同人画，开站短笺为示例文字。网页由 <a href="https://gohugo.io/">Hugo</a> 构建，文字进场使用 <a href="https://animejs.com/">Anime.js</a>。</p></details>
+  </div>
+</article>
+{{ end }}

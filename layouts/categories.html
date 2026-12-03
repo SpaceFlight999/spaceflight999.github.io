@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="inner-page"><div class="page-width archive-width">
+  <header class="page-intro"><p class="hand" lang="en">By subject</p><h1>{{ .Title }}</h1></header>
+  <div class="directory-grid">{{ range (where site.RegularPages "Section" "in" (slice "journal" "projects")).GroupByParam "category" }}
+    <section><h2>{{ .Key }} <small>{{ len .Pages }} 篇</small></h2>
+      {{ range .Pages.ByDate.Reverse }}<a href="{{ partial "page-path.html" . }}">{{ .Title }}</a>{{ end }}
+    </section>{{ end }}</div>
+</div></section>
+{{ end }}

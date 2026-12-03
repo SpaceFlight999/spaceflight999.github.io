@@ -1,0 +1,1 @@
+{{ define "main" }}<section class="inner-page"><div class="page-width archive-width"><header class="page-intro"><p class="hand">Subject index</p><h1>标签索引</h1></header><div class="tag-wall">{{ range site.Taxonomies.tags.ByCount }}<a href="{{ partial "page-path.html" .Page }}">{{ .Page.LinkTitle }} <small>{{ .Count }} 篇</small></a>{{ end }}</div></div></section>{{ end }}

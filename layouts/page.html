@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{ $project := eq .Section "projects" }}
+<div class="inner-page reader"><article class="{{ if $project }}project-feature page-width{{ else }}reading-width{{ end }}" data-page-id="{{ .File.Path }}">
+  <progress class="reading-progress" hidden max="100" value="0" aria-label="阅读进度"></progress>
+  <a class="back-link" href="/index.html{{ if $project }}#work-{{ .File.ContentBaseName }}{{ else }}#recent{{ end }}"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>{{ if $project }}返回项目{{ else }}返回手记{{ end }}</a>
+  {{ if $project }}<div class="project-opening">{{ end }}
+  <header>{{ partial "meta.html" . }}
+    {{ if $project }}<p class="project-field">{{ .Params.field }}</p>{{ end }}
+    <h1>{{ if $project }}{{ .Params.headline | default .Title }}{{ else }}{{ .Title }}{{ end }}</h1><p class="excerpt">{{ .Description }}</p>
+    {{ if $project }}<div class="project-jumps">{{ with .Params.entryURL }}<a href="{{ . }}">{{ $.Params.entryLabel }} →</a>{{ end }}{{ with .Params.repo }}<a href="{{ . }}">查看源码 ↗</a>{{ end }}</div>{{ end }}
+  </header>
+  {{ if $project }}
+    {{ partial "project-plate.html" (dict "project" . "showCover" false) }}
+    </div><div class="project-spread"><aside class="project-margin" aria-label="阅读导航">
+  {{ else }}{{ with .Params.cover }}
+    <img class="reader-cover" src="{{ printf "/assets/images/%s.webp" . }}" width="1024" height="508" alt="{{ $.Params.alt }}">
+  {{ end }}{{ end }}
+  <div class="reading-tools"><span>约 {{ .ReadingTime }} 分钟</span>{{ range .GetTerms "tags" }}<a href="{{ partial "page-path.html" . }}">#{{ .LinkTitle }}</a>{{ end }}</div>
+  <div class="article-actions js-only"><button type="button" id="bookmark-toggle" aria-pressed="false">夹一枚书签</button><a href="/bookmarks.html">我的书签</a><button id="share-article" type="button">复制文章地址</button><span class="bookmark-note" role="status"></span></div>
+  {{ if findRE "<h[2-4]" .Content }}<details class="article-toc" open><summary>文章目录</summary>{{ .TableOfContents }}</details>{{ end }}
+  {{ if $project }}</aside><div class="project-story">{{ end }}
+  <div class="prose">{{ .Content }}
+    {{ if and $project (or .Params.example .Params.repo) }}<p class="source-links">{{ with .Params.example }}<a href="{{ . }}">{{ $.Params.exampleLabel | default "项目示例" }} ↗</a>{{ end }}{{ with .Params.repo }}<a href="{{ . }}">GitHub 源码 ↗</a>{{ end }}</p>{{ end }}
+  </div>
+  {{ $related := (where site.RegularPages "Section" "in" (slice "projects" "journal")).Related . }}{{ with first 3 $related }}<aside class="related"><h2>循着这个话题读</h2>{{ range . }}<a href="{{ partial "page-path.html" . }}">{{ .Title }}</a>{{ end }}</aside>{{ end }}
+  <nav class="letter-nav" aria-label="继续阅读">
+    {{ with .NextInSection }}<a href="{{ partial "page-path.html" . }}"><span>上一篇</span>{{ .Title }}</a>{{ end }}
+    {{ with .PrevInSection }}<a href="{{ partial "page-path.html" . }}"><span>下一篇</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{ if $project }}</div></div>{{ end }}
+</article></div>
+{{ end }}

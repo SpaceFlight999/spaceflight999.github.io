@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="inner-page"><div class="reading-width">
+  <header class="page-intro"><p class="hand" lang="en">At the desk</p><h1>写作台</h1><p>草稿保存在这台设备上。写好后，导出一份 Markdown，就能收进手记目录。</p></header>
+  <form class="desk">
+    <label>篇名<input name="title" required maxlength="150"></label>
+    <label>栏目<input name="category" value="随笔" required></label>
+    <label>正文<textarea name="body" rows="10" required></textarea></label>
+    <div class="tool-actions"><button type="submit">导出手记</button><button type="button" id="clear-draft">清空草稿</button></div>
+    <output aria-live="polite"></output>
+  </form>
+  {{ with site.Params.repository }}<a href="{{ . }}/new/{{ site.Params.branch | default "main" }}/content/journal" class="ink-link">到 GitHub 新建手记 ↗</a>
+  {{ else }}<a href="{{ site.Params.github }}?tab=repositories" class="ink-link">浏览作者的 GitHub 仓库 ↗</a>{{ end }}
+</div></section>
+{{ end }}

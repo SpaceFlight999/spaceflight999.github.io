@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2028">
+  <title>MIMIR · 十分钟项目演示</title>
+  <style>
+    :root {color-scheme:dark;--paper:#dde6f3;--muted:#aab6c8;--line:#46525f;--accent:#b2d8ee}
+    * {box-sizing:border-box}
+    body {margin:0;background:#1b2028;color:var(--paper);font:1rem/1.5 "Microsoft YaHei",sans-serif}
+    a {color:inherit;text-underline-offset:.25em}
+    :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+    .wrap {width:min(100% - 40px,1380px,max(860px,calc((100svh - 265px) * 1.777778)));margin-inline:auto}
+    header {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:22px 0 15px;border-bottom:1px solid var(--line)}
+    header a {color:var(--muted);font-size:.875rem}
+    .film-type {font:500 .86rem/1.4 Georgia,serif;letter-spacing:.06em;color:var(--muted)}
+    h1 {font:500 clamp(1.85rem,4vw,3rem)/1.25 Georgia,"Songti SC",SimSun,serif;margin:.65em 0 .48em}
+    #player {background:#11171e}
+    .screen {position:relative;aspect-ratio:16/9;overflow:hidden;background:#121922}
+    .screen iframe,.screen video {position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+    .screen video {z-index:1;object-fit:contain}
+    .screen .current {visibility:visible}
+    #message {position:absolute;z-index:2;inset:0;display:grid;place-content:center;margin:0;padding:20px;background:#121922;text-align:center;color:var(--muted)}
+    #message[hidden] {display:none}
+    #play-error {margin:0;padding:0 14px 12px;color:var(--muted);font-size:.9rem}
+    .transport {display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 14px}
+    button {min-height:44px;border:0;background:none;color:inherit;font:inherit;padding:6px 10px;cursor:pointer}
+    button:hover {color:var(--accent)}
+    button:disabled {color:var(--muted);opacity:.5;cursor:default}
+    #play {min-width:64px;background:#263746;color:#e1f1fb}
+    #timer,time {font: .9rem/1.2 Consolas,monospace;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+    #seek {flex:1 1 130px;min-width:0;margin:0;accent-color:var(--accent);cursor:pointer}
+    nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 32px;border-bottom:1px solid var(--line)}
+    nav button {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;justify-content:flex-start;min-height:58px;border-top:2px solid transparent;padding:8px 14px;text-align:left}
+    nav button[aria-current] {border-color:var(--accent);color:var(--accent);background:#23303e}
+    nav button {flex-direction:column;gap:2px;align-items:flex-start}
+    nav small {color:var(--muted);font-size:.82rem}
+    #player {box-shadow:0 12px 36px #080c141c}
+    #seek {accent-color:#c6e0ef}
+    #player :focus-visible {outline-offset:1px}
+    #player:fullscreen {display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;width:100%;height:100%;background:#090e13}
+    #player:fullscreen .screen {width:min(100vw,calc((100dvh - 100px) * 1.777778));margin-inline:auto}
+    @media(max-width:580px) {
+      .wrap {width:calc(100% - 24px)}
+      .transport {gap:1px 8px;padding:5px 8px}
+      #timer {margin-right:auto}
+      #seek {flex-basis:100%;order:1;min-height:28px}
+      nav button {font-size:.9rem;padding-inline:8px}
+      nav small {font-size:.73rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a href="../projects/mimir.html">← MIMIR 项目手记</a><span class="film-type">花间尺素</span></header>
+    <main>
+      <h1>MIMIR 项目演示</h1>
+      <div id="player">
+        <div class="screen" id="screen"><p id="message" role="status">正在加载概述…</p></div>
+        <div class="transport" aria-label="播放控制">
+          <button id="play" type="button" disabled>播放</button>
+          <span id="timer">00:00 / 10:00</span>
+          <input id="seek" type="range" min="0" max="600" step=".1" value="0" aria-label="播放进度" aria-valuetext="00:00 / 10:00">
+          <button id="mute" type="button" aria-pressed="false">静音</button>
+          <button id="fullscreen" type="button">全屏</button>
+        </div>
+        <p id="play-error" role="status" hidden></p>
+      </div>
+      <nav aria-label="演示章节">
+        <button type="button" data-time="0" aria-current="step"><time>00:00</time>概述<small>从一个学习目标出发</small></button>
+        <button type="button" data-time="120"><time>02:00</time>核心场景<small>从双周计划到科研文稿</small></button>
+        <button type="button" data-time="480"><time>08:00</time>项目总结<small>选择、反馈与下一步</small></button>
+      </nav>
+      <noscript>请启用 JavaScript 后播放演示。</noscript>
+    </main>
+  </div>
+  <!-- MIMIR SOURCES -->
+  <script>
+    (() => {
+      const chapters = [
+        {id: "overview", title: "概述", start: 0, end: 120},
+        {id: "core", title: "核心场景", start: 120, end: 480},
+        {id: "summary", title: "项目总结", start: 480, end: 600},
+      ];
+      const frames = new Map();
+      const mountedMedia = new Map();
+      const screen = document.querySelector("#screen");
+      const message = document.querySelector("#message");
+      const play = document.querySelector("#play");
+      const seek = document.querySelector("#seek");
+      const timer = document.querySelector("#timer");
+      const mute = document.querySelector("#mute");
+      const fullscreen = document.querySelector("#fullscreen");
+      const player = document.querySelector("#player");
+      const playError = document.querySelector("#play-error");
+      const chapterButtons = [...document.querySelectorAll("nav button")];
+      const format = t => [Math.floor(t / 60), Math.floor(t) % 60].map(n => String(n).padStart(2, "0")).join(":");
+      let active = null;
+      let position = 0;
+      let playing = false;
+      let muted = false;
+      let revision = 0;
+      let clock = 0;
+
+      function render() {
+        const label = format(position) + " / 10:00";
+        if (timer.textContent !== label) {
+          timer.textContent = label;
+          seek.setAttribute("aria-valuetext", label);
+        }
+        seek.value = position;
+        const action = playing ? "暂停" : "播放";
+        if (play.textContent !== action) play.textContent = action;
+      }
+
+      function openChapter(chapter) {
+        if (frames.has(chapter)) return frames.get(chapter);
+        const frame = document.createElement("iframe");
+        frame.title = "MIMIR · " + chapter.title;
+        frame.allow = "autoplay";
+        frame.tabIndex = -1;
+        const archive = JSON.parse(document.getElementById(chapter.id + "-source").textContent);
+        frame.srcdoc = typeof archive === "string" ? archive : archive.html.replace(
+          /__MIMIR_SHARED_ASSET_(\d+)__/g, (_, index) => archive.assets[index]
+        );
+        screen.prepend(frame);
+        frames.set(chapter, frame);
+        return frame;
+      }
+
+      async function waitForPart(frame) {
+        const deadline = performance.now() + 20000;
+        while (!frame.contentWindow?.mimirPart) {
+          if (!frame.isConnected || performance.now() > deadline) throw Error("Chapter unavailable");
+          await new Promise(resolve => setTimeout(resolve, 70));
+        }
+        return frame.contentWindow.mimirPart;
+      }
+
+      function mountMedia(chapter, part) {
+        if (mountedMedia.has(chapter)) return;
+        // Audio belongs to the page that received the play gesture, including
+        // when the next animation starts without a second click.
+        const media = part.media().map(source => {
+          const element = document.createElement(source.localName);
+          element.preload = "auto";
+          element.volume = source.volume;
+          element.src = source.getAttribute("src");
+          if (element.localName === "video") element.playsInline = true;
+          screen.prepend(element);
+          return element;
+        });
+        part.attach(media);
+        mountedMedia.set(chapter, media);
+      }
+
+      function tick() {
+        if (!playing) return;
+        const part = frames.get(active)?.contentWindow?.mimirPart;
+        if (!part) return;
+        position = Math.min(active.start + part.time(), active.end);
+        if (active.end - position <= 8) {
+          const next = chapters.find(item => item.start === active.end);
+          if (next && !frames.has(next)) openChapter(next);
+        }
+        if (part.ended()) {
+          if (active.end < 600) show(active.end, true);
+          else {
+            playing = false;
+            position = 600;
+            render();
+          }
+          return;
+        }
+        render();
+        clock = requestAnimationFrame(tick);
+      }
+
+      async function show(time, resume) {
+        const change = ++revision;
+        cancelAnimationFrame(clock);
+        playError.hidden = true;
+        const chapter = chapters.find(part => time < part.end) || chapters.at(-1);
+        const prior = frames.get(active);
+        if (prior) prior.contentWindow?.mimirPart?.pause();
+        active = chapter;
+        chapterButtons.forEach((button, index) => {
+          if (chapters[index] === active) button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
+        });
+        position = time;
+        playing = resume && time < 600;
+        const frame = openChapter(chapter);
+        for (const [item, node] of frames) {
+          node.classList.toggle("current", item === chapter);
+          for (const media of mountedMedia.get(item) || []) media.classList.toggle("current", item === chapter);
+          if (item !== chapter && item.start !== chapter.end) {
+            for (const media of mountedMedia.get(item) || []) media.remove();
+            mountedMedia.delete(item);
+            node.remove();
+            frames.delete(item);
+          }
+        }
+        let part = frame.contentWindow?.mimirPart;
+        play.disabled = !part;
+        message.textContent = "正在加载" + chapter.title + "…";
+        message.hidden = Boolean(part);
+        render();
+        try {
+          part ||= await waitForPart(frame);
+        } catch {
+          if (change === revision) {
+            playing = false;
+            render();
+            message.textContent = "这一章未能加载。可以切换章节后重试。";
+            frames.delete(chapter);
+            frame.remove();
+          }
+          return;
+        }
+        if (change !== revision) return;
+        mountMedia(chapter, part);
+        for (const media of mountedMedia.get(chapter)) media.classList.add("current");
+        part.seek(time - chapter.start);
+        part.mute(muted);
+        message.hidden = true;
+        play.disabled = false;
+        if (playing) {
+          try {
+            await part.play(muted);
+          } catch (error) {
+            if (change !== revision) return;
+            playing = false;
+            part.pause();
+            console.warn("MIMIR playback", error);
+            playError.textContent = "播放未能继续。点击播放可从当前位置重试。";
+            playError.hidden = false;
+            render();
+          }
+        }
+        if (change !== revision) return;
+        if (playing) clock = requestAnimationFrame(tick);
+      }
+
+      play.addEventListener("click", () => show(position >= 600 ? 0 : position, !playing));
+      seek.addEventListener("input", () => show(Number(seek.value), playing));
+      for (const button of chapterButtons) {
+        button.addEventListener("click", () => show(Number(button.dataset.time), playing));
+      }
+      mute.addEventListener("click", () => {
+        muted = !muted;
+        mute.textContent = muted ? "开启声音" : "静音";
+        mute.setAttribute("aria-pressed", String(muted));
+        frames.get(active)?.contentWindow?.mimirPart?.mute(muted);
+      });
+      fullscreen.hidden = !document.fullscreenEnabled;
+      fullscreen.addEventListener("click", () => {
+        const request = document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen();
+        request.catch(() => fullscreen.focus());
+      });
+      document.addEventListener("fullscreenchange", () => {
+        fullscreen.textContent = document.fullscreenElement ? "退出全屏" : "全屏";
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && playing) show(position, false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+            event.target.closest("input,button,a,textarea,select") || play.disabled) return;
+        if (event.code === "Space") {
+          event.preventDefault();
+          play.click();
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          show(Math.min(600, Math.max(0, position + (event.key === "ArrowLeft" ? -5 : 5))), playing);
+        }
+      });
+      const requested = Number(new URLSearchParams(location.search).get("t"));
+      show(Number.isFinite(requested) ? Math.min(600, Math.max(0, requested)) : 0, false);
+    })();
+  </script>
+</body>
+</html>

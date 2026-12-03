@@ -1,0 +1,14 @@
+<aside class="music-dock" id="listening" aria-labelledby="music-title">
+  <button type="button" class="music-toggle" aria-label="播放{{ site.Params.musicTitle }}" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+  <div class="music-track"><strong id="music-title">{{ site.Params.musicTitle }}</strong>
+    <label class="music-timeline" hidden>
+      <span class="wave-track" aria-hidden="true">{{ range hugo.Data.waveform.bars }}<i style="height:{{ . }}%"></i>{{ end }}</span>
+      <span class="music-clock" aria-hidden="true"></span>
+      <input type="range" min="0" max="1" step="0.1" value="0" disabled aria-label="{{ site.Params.musicTitle }}播放进度">
+    </label>
+  </div>
+  <details class="music-volume" hidden><summary aria-label="调节音量" title="调节音量">♫</summary>
+    <label>音量 <input type="range" min="0" max="1" step="0.02" value="0.5" aria-label="背景音乐音量"></label>
+  </details>
+  <audio controls preload="metadata" src="/audio/dreamy-and-gentle.m4a" aria-label="{{ site.Params.musicTitle }}"></audio>
+</aside>
