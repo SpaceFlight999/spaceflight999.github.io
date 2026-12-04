@@ -4,38 +4,85 @@
   {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
   <section id="projects" class="work-section" aria-labelledby="project-title">
     <div class="page-width work-layout">
-      <div class="work-rail"><h2 id="project-title">项目</h2>
+      <div class="work-rail">
+        <div>
+          <p class="hand" lang="en">Selected Works</p>
+          <h2 id="project-title">项目</h2>
+        </div>
         <nav class="work-index" aria-label="跳到某个项目">
-          {{ range $projects }}<a href="#work-{{ .File.ContentBaseName }}">{{ .Title }}</a>{{ end }}
+          {{ range $i, $p := $projects }}<a href="#work-{{ .File.ContentBaseName }}"><em>{{ printf "%02d" (add $i 1) }}</em><span>{{ .Title }}</span></a>{{ end }}
         </nav>
-        <a class="profile-link" href="{{ site.Params.github }}">GitHub 主页 ↗</a>
+        <div class="work-rail-links">
+          <a class="profile-link" href="/projects/index.html#repositories">全部公开仓库 →</a>
+          <a class="profile-link" href="{{ site.Params.github }}">GitHub 主页 ↗</a>
+        </div>
       </div>
-      {{ if gt (len $projects) 1 }}<div class="project-controls js-only"><button type="button" data-step="-1" aria-label="上一个项目">↑</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="下一个项目">↓</button><button type="button" id="cycle-projects" aria-pressed="false">轮播项目</button></div>{{ end }}
-      <div id="project-list" tabindex="0" aria-label="纵向项目展览">{{ range $i, $p := $projects }}
+      <div id="project-list" aria-label="纵向项目展览">
+        {{ range $i, $p := $projects }}
         <article class="work-entry{{ if not (or .Params.plate .Params.image) }} work-text-only{{ end }}" id="work-{{ .File.ContentBaseName }}" aria-labelledby="title-{{ .File.ContentBaseName }}">
           <div class="work-copy">
-            {{ with .Params.field }}<p class="work-field">{{ . }}</p>{{ end }}
+            <div class="work-kicker">
+              <span class="work-num">{{ printf "%02d" (add $i 1) }}</span>
+              {{ with .Params.field }}<p class="work-field">{{ . }}</p>{{ end }}
+            </div>
             <h3 id="title-{{ .File.ContentBaseName }}"><a href="{{ partial "page-path.html" . }}">{{ .Title }}</a></h3>
             <p class="work-deck">{{ .Description }}</p>
-            <div class="work-links"><a href="{{ partial "page-path.html" . }}">走进项目 <span aria-hidden="true">→</span></a>{{ with .Params.repo }}<a class="project-source" href="{{ . }}">源码 <span aria-hidden="true">↗</span></a>{{ end }}</div>
+            {{ with .Params.tags }}
+            <div class="work-tags">{{ range . }}<span>#{{ . }}</span>{{ end }}</div>
+            {{ end }}
+            <div class="work-links">
+              <a class="btn-primary" href="{{ partial "page-path.html" . }}">走进项目 <span aria-hidden="true">→</span></a>
+              {{ with .Params.entryURL }}
+                {{ $entryHref := . }}
+                {{ if hasPrefix . "#" }}{{ $entryHref = printf "%s%s" (partial "page-path.html" $p) . }}{{ end }}
+                <a class="btn-ghost" href="{{ $entryHref }}">{{ $p.Params.entryLabel }}</a>
+              {{ end }}
+              {{ with .Params.repo }}<a class="project-source" href="{{ . }}">源码 <span aria-hidden="true">↗</span></a>{{ end }}
+            </div>
           </div>
           {{ partial "project-plate.html" (dict "project" . "showCover" true) }}
           <div class="work-next">{{ $next := add $i 1 }}{{ if lt $next (len $projects) }}{{ with index $projects $next }}<a href="#work-{{ .File.ContentBaseName }}">下一项 · {{ .Title }} ↓</a>{{ end }}{{ else }}<a href="#recent">往下翻手记 ↓</a>{{ end }}</div>
-        </article>{{ end }}
+        </article>
+        {{ end }}
       </div>
     </div>
   </section>
+
   {{ partial "author.html" . }}
-  <section id="recent" class="recent section-paper" aria-labelledby="recent-title"><div class="page-width">
-    <div class="section-top"><h2 id="recent-title">手记</h2><a class="ink-link" href="/journal/index.html">翻阅全部手记 →</a></div>
-    {{ $journals := where site.RegularPages "Section" "journal" }}
-    <div class="filters tool-filter js-only"><button type="button" data-show="" aria-pressed="true">全部</button>{{ range $journals.GroupByParam "category" }}<button type="button" data-show="{{ .Key }}" aria-pressed="false">{{ .Key }}</button>{{ end }}</div>
-    <div class="recent-grid">{{ range (where site.RegularPages "Section" "journal").ByDate.Reverse }}
-      <a class="letter-card" data-group="{{ .Params.category }}" href="{{ partial "page-path.html" . }}">
-        {{ with .Params.thumbnail | default .Params.cover }}<div class="card-image"><img src="{{ printf "/assets/images/%s.webp" . }}" width="1024" height="508" loading="lazy" alt=""><span class="peek">拆开这封手记 ↗</span></div>{{ end }}
-        {{ partial "meta.html" . }}<h3>{{ .Title }}</h3><p>{{ .Description }}</p>
-      </a>{{ end }}
+
+  <section id="recent" class="recent" aria-labelledby="recent-title">
+    <div class="page-width">
+      <div class="section-top">
+        <div>
+          <p class="hand" lang="en">Recent Dispatches</p>
+          <h2 id="recent-title">手记</h2>
+        </div>
+        <a class="ink-link" href="/journal/index.html">翻阅全部手记 →</a>
+      </div>
+      {{ $journals := where site.RegularPages "Section" "journal" }}
+      <div class="filters tool-filter js-only" aria-label="按栏目筛选手记">
+        <button type="button" data-show="" aria-pressed="true">全部（{{ len $journals }}）</button>
+        {{ range $journals.GroupByParam "category" }}<button type="button" data-show="{{ .Key }}" aria-pressed="false">{{ .Key }}（{{ len .Pages }}）</button>{{ end }}
+      </div>
+      <div class="recent-grid">
+        {{ range (where site.RegularPages "Section" "journal").ByDate.Reverse }}
+        <a class="letter-card" data-group="{{ .Params.category }}" href="{{ partial "page-path.html" . }}">
+          {{ with .Params.thumbnail | default .Params.cover }}
+          <div class="card-image">
+            <img src="{{ printf "/assets/images/%s.webp" . }}" width="1024" height="508" loading="lazy" alt="">
+            <span class="peek">拆开这封手记 ↗</span>
+          </div>
+          {{ end }}
+          <div class="card-body">
+            {{ partial "meta.html" . }}
+            <h3>{{ .Title }}</h3>
+            <p>{{ .Description }}</p>
+            <div class="card-foot"><span>约 {{ .ReadingTime }} 分钟阅读</span><span aria-hidden="true">→</span></div>
+          </div>
+        </a>
+        {{ end }}
+      </div>
     </div>
-  </div></section>
+  </section>
 </div>
 {{ end }}

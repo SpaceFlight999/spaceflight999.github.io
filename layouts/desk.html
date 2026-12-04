@@ -1,14 +1,59 @@
 {{ define "main" }}
-<section class="inner-page"><div class="reading-width">
-  <header class="page-intro"><p class="hand" lang="en">At the desk</p><h1>写作台</h1><p>草稿保存在这台设备上。写好后，导出一份 Markdown，就能收进手记目录。</p></header>
-  <form class="desk">
-    <label>篇名<input name="title" required maxlength="150"></label>
-    <label>栏目<input name="category" value="随笔" required></label>
-    <label>正文<textarea name="body" rows="10" required></textarea></label>
-    <div class="tool-actions"><button type="submit">导出手记</button><button type="button" id="clear-draft">清空草稿</button></div>
-    <output aria-live="polite"></output>
-  </form>
-  {{ with site.Params.repository }}<a href="{{ . }}/new/{{ site.Params.branch | default "main" }}/content/journal" class="ink-link">到 GitHub 新建手记 ↗</a>
-  {{ else }}<a href="{{ site.Params.github }}?tab=repositories" class="ink-link">浏览作者的 GitHub 仓库 ↗</a>{{ end }}
+<section class="inner-page"><div class="page-width">
+  <header class="page-banner banner-desk">
+    <div class="page-banner-content">
+      <p class="hand" lang="en">At the desk</p>
+      <h1>写作台</h1>
+      <p>草稿实时保存在当前浏览器里。支持边写边看排版预览，一键复制或导出标准 Hugo TOML 格式的 Markdown 手记。</p>
+    </div>
+  </header>
+
+  <div class="desk-studio">
+    <form class="desk desk-panel">
+      <label>篇名<input name="title" required maxlength="150" placeholder="给这封手记起个名字…"></label>
+      <div class="desk-meta-grid">
+        <label>栏目<input name="category" value="纸上日常" required></label>
+        <label>标签（逗号分隔）<input name="tags" placeholder="书信, 开发手记"></label>
+      </div>
+      <label>一句话简介<input name="description" maxlength="220" placeholder="会在首页卡片与目录中展示的摘要"></label>
+      <label>正文（Markdown）
+        <div class="desk-toolbar js-only" role="toolbar" aria-label="快捷排版">
+          <button type="button" data-md="## ">H2</button>
+          <button type="button" data-md="### ">H3</button>
+          <button type="button" data-wrap="**">粗体</button>
+          <button type="button" data-wrap="*">斜体</button>
+          <button type="button" data-md="> ">引用</button>
+          <button type="button" data-wrap="`">代码</button>
+          <button type="button" data-md="[链接文字](https://)">链接</button>
+        </div>
+        <textarea name="body" rows="12" required placeholder="趁窗边还有天光，记下今天想留住的事…"></textarea>
+      </label>
+      <div class="desk-stats">
+        <span id="desk-wordcount">0 字 · 约 1 分钟阅读</span>
+        <span id="desk-saved-time">本地自动保存</span>
+      </div>
+      <div class="tool-actions">
+        <button type="submit" class="btn-accent">导出 Hugo 手记 (.md)</button>
+        <button type="button" id="copy-markdown">复制全文</button>
+        <button type="button" id="clear-draft">清空草稿</button>
+      </div>
+      <output aria-live="polite"></output>
+    </form>
+
+    <aside class="desk-preview-panel" aria-label="实时排版预览">
+      <div class="desk-preview-head">
+        <span>实时信笺预览</span>
+        <span id="desk-preview-cat">纸上日常</span>
+      </div>
+      <h2 id="desk-preview-title">未命名手记</h2>
+      <p id="desk-preview-meta"></p>
+      <div id="desk-preview-body"><p style="color:var(--muted)">在左侧写下文字，右侧会即时呈现阅读排版效果。</p></div>
+    </aside>
+  </div>
+
+  <p style="margin-top:24px">
+    {{ with site.Params.repository }}<a href="{{ . }}/new/{{ site.Params.branch | default "main" }}/content/journal" class="ink-link">到 GitHub 新建手记 ↗</a>
+    {{ else }}<a href="{{ site.Params.github }}?tab=repositories" class="ink-link">浏览作者的 GitHub 仓库 ↗</a>{{ end }}
+  </p>
 </div></section>
 {{ end }}

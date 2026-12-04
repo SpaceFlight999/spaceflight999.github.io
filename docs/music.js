@@ -2,12 +2,15 @@
 
 (() => {
   const dock = document.querySelector(".music-dock");
+  if (!dock) return;
   const audio = dock.querySelector("audio");
   const title = dock.querySelector("#music-title").textContent;
   const toggle = dock.querySelector(".music-toggle");
+  const expand = dock.querySelector(".music-expand");
+  const drawer = dock.querySelector(".music-drawer");
   const timeline = dock.querySelector(".music-timeline");
   const seek = timeline.querySelector("input");
-  const clock = timeline.querySelector(".music-clock");
+  const clock = dock.querySelector(".music-clock");
   const bars = timeline.querySelectorAll("i");
   const volumePanel = dock.querySelector(".music-volume");
   const volume = volumePanel.querySelector("input");
@@ -17,14 +20,19 @@
 
   function remember() {
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({time:audio.currentTime, volume:audio.volume, play:wantsMusic}));
+      sessionStorage.setItem(storageKey, JSON.stringify({ time: audio.currentTime, volume: audio.volume, play: wantsMusic }));
     } catch {}
   }
   function face() {
-    const label = (audio.paused ? "播放" : "暂停") + title;
+    const playing = !audio.paused;
+    const label = (playing ? "暂停" : "播放") + title;
     toggle.setAttribute("aria-label", label);
     toggle.title = label;
-    toggle.querySelector("use").setAttribute("href", audio.paused ? "#i-play" : "#i-pause");
+    toggle.querySelector("use").setAttribute("href", playing ? "#i-pause" : "#i-play");
+    dock.classList.toggle("is-playing", playing);
+  }
+  function formatTime(seconds) {
+    return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
   }
   function progress() {
     if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
@@ -34,11 +42,8 @@
     if (clock) clock.textContent = formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
     seek.setAttribute("aria-valuetext", Math.floor(audio.currentTime) + " 秒，共 " + Math.round(audio.duration) + " 秒");
     const played = bars.length * audio.currentTime / audio.duration;
-    timeline.style.setProperty("--elapsed", 100 * audio.currentTime / audio.duration + "%");
+    timeline.style.setProperty("--elapsed", (100 * audio.currentTime / audio.duration) + "%");
     bars.forEach((bar, index) => bar.classList.toggle("heard", index < played));
-  }
-  function formatTime(seconds) {
-    return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
   }
   async function start() {
     wantsMusic = true;
@@ -65,7 +70,7 @@
   }
   toggle.onclick = () => {
     if (audio.paused) {
-      if (audio.ended || (Number.isFinite(audio.duration) && audio.currentTime >= audio.duration - .05)) audio.currentTime = 0;
+      if (audio.ended || (Number.isFinite(audio.duration) && audio.currentTime >= audio.duration - 0.05)) audio.currentTime = 0;
       start();
     } else {
       wantsMusic = false;
@@ -73,6 +78,13 @@
       audio.pause();
     }
     remember();
+  };
+  expand.onclick = () => {
+    const open = !dock.classList.contains("expanded");
+    dock.classList.toggle("expanded", open);
+    expand.setAttribute("aria-expanded", String(open));
+    expand.setAttribute("aria-label", open ? "收起播放器进度与音量" : "展开播放器进度与音量");
+    if (!open) volumePanel.open = false;
   };
   function unlock(event) {
     if (!waitingForGesture || !event.isTrusted || dock.contains(event.target)) return;
@@ -83,18 +95,24 @@
   document.addEventListener("keydown", unlock, true);
   seek.oninput = () => { audio.currentTime = Number(seek.value); progress(); };
   volume.oninput = () => { audio.volume = Number(volume.value); remember(); };
-  for (const event of ["play","pause"]) audio.addEventListener(event, face);
-  for (const event of ["loadedmetadata","timeupdate","seeked"]) audio.addEventListener(event, progress);
+  for (const event of ["play", "pause"]) audio.addEventListener(event, face);
+  for (const event of ["loadedmetadata", "timeupdate", "seeked"]) audio.addEventListener(event, progress);
   audio.addEventListener("ended", () => { wantsMusic = false; remember(); face(); });
   window.addEventListener("pagehide", () => { remember(); audio.pause(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) remember(); });
   window.addEventListener("pageshow", event => { if (event.persisted) enter(); });
-  document.addEventListener("click", event => { if (!volumePanel.contains(event.target)) volumePanel.open = false; });
+  document.addEventListener("click", event => {
+    if (!volumePanel.contains(event.target)) volumePanel.open = false;
+    if (!dock.contains(event.target) && dock.classList.contains("expanded")) {
+      dock.classList.remove("expanded");
+      expand.setAttribute("aria-expanded", "false");
+    }
+  });
   volumePanel.addEventListener("keydown", event => {
     if (event.key === "Escape") { volumePanel.open = false; volumePanel.querySelector("summary").focus(); }
   });
   audio.controls = false;
-  for (const control of [toggle, timeline, volumePanel]) control.hidden = false;
+  for (const control of [toggle, expand, drawer]) control.hidden = false;
   dock.classList.add("ready");
   enter();
 })();

@@ -1,4 +1,67 @@
-{{ define "main" }}{{ $posts := where site.RegularPages "Section" "in" (slice "projects" "journal") }}{{ $words := 0 }}{{ range $posts }}{{ $words = add $words .WordCount }}{{ end }}<section class="inner-page"><div class="page-width archive-width"><header class="page-intro"><p class="hand">The almanac</p><h1>站点仪表盘</h1></header>
-<dl class="stat-line"><div><dt>文章</dt><dd>{{ len $posts }}</dd></div><div><dt>正文字数</dt><dd>{{ $words }}</dd></div><div><dt>标签</dt><dd>{{ len site.Taxonomies.tags }}</dd></div><div><dt>开站天数</dt><dd data-since="2026-12-01">1</dd></div></dl>
-<section class="chart"><h2>发表日历</h2><label>年份 <select id="activity-year">{{ range $posts.GroupByDate "2006" }}<option>{{ .Key }}</option>{{ end }}</select></label><p id="calendar-range"></p><div class="calendar-wrap"><div class="calendar-weekdays" aria-hidden="true">{{ range slice "一" "二" "三" "四" "五" "六" "日" }}<span>{{ . }}</span>{{ end }}</div><div id="heatmap" aria-label="年度发布活动"></div></div><label for="published-day">有更新的日期</label> <select id="published-day"></select><p id="activity-detail" aria-live="polite">有颜色的日期可以展开阅读。</p><div id="activity-links"></div>{{ range $posts }}{{ if not .Date.IsZero }}<a hidden class="activity-record" href="{{ partial "page-path.html" . }}" data-day="{{ .Date.Format "2006-01-02" }}" data-hour="{{ .Date.Format "15:04:05" }}" data-category="{{ .Params.category }}">{{ .Title }}</a>{{ end }}{{ end }}</section>
-<div class="chart-grid"><section class="chart"><h2>栏目分布</h2>{{ range $posts.GroupByParam "category" }}<p>{{ .Key }} <meter max="{{ len $posts }}" value="{{ len .Pages }}"></meter> {{ len .Pages }} 篇</p>{{ end }}</section><section class="chart"><h2>每周发表</h2><div id="week-bars"></div></section><section class="chart"><h2>发表时段</h2><div id="hour-bars"></div></section><section class="chart"><h2>常写的主题</h2><div class="tag-wall">{{ range first 8 site.Taxonomies.tags.ByCount }}<a href="{{ partial "page-path.html" .Page }}">{{ .Page.LinkTitle }} <small>{{ .Count }}</small></a>{{ end }}</div></section></div><a class="ink-link" href="/desk.html">进入写作台 →</a></div></section>{{ end }}
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "in" (slice "projects" "journal") }}
+{{ $words := 0 }}{{ range $posts }}{{ $words = add $words .WordCount }}{{ end }}
+<section class="inner-page"><div class="page-width archive-width">
+  <header class="page-banner banner-almanac">
+    <div class="page-banner-content">
+      <p class="hand" lang="en">The almanac</p>
+      <h1>站点仪表盘</h1>
+      <p>记录小站留下的字数、栏目分布与创作节奏。点击年度日历中有颜色的格点，可以直接翻开那天写下的文字。</p>
+    </div>
+  </header>
+
+  <dl class="stat-line">
+    <div><dt>收录文章</dt><dd>{{ len $posts }}</dd></div>
+    <div><dt>正文字数</dt><dd>{{ $words }}</dd></div>
+    <div><dt>主题标签</dt><dd>{{ len site.Taxonomies.tags }}</dd></div>
+    <div><dt>开站天数</dt><dd data-since="2026-12-01">1</dd></div>
+  </dl>
+
+  <section class="chart">
+    <div class="chart-header">
+      <h2>发表日历</h2>
+      <div class="heatmap-legend" aria-hidden="true"><span>少</span><i></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><span>多</span></div>
+    </div>
+    <label>年份 <select id="activity-year">{{ range $posts.GroupByDate "2006" }}<option>{{ .Key }}</option>{{ end }}</select></label>
+    <p id="calendar-range"></p>
+    <div class="calendar-wrap">
+      <div class="calendar-weekdays" aria-hidden="true">{{ range slice "一" "二" "三" "四" "五" "六" "日" }}<span>{{ . }}</span>{{ end }}</div>
+      <div id="heatmap" aria-label="年度发布活动"></div>
+    </div>
+    <label for="published-day">有更新的日期 <select id="published-day"></select></label>
+    <p id="activity-detail" aria-live="polite">有颜色的日期可以展开阅读。</p>
+    <div id="activity-links"></div>
+    {{ range $posts }}{{ if not .Date.IsZero }}<a hidden class="activity-record" href="{{ partial "page-path.html" . }}" data-day="{{ .Date.Format "2006-01-02" }}" data-hour="{{ .Date.Format "15:04:05" }}" data-category="{{ .Params.category }}">{{ .Title }}</a>{{ end }}{{ end }}
+  </section>
+
+  <div class="chart-grid">
+    <section class="chart">
+      <h2>栏目分布</h2>
+      <div class="bar-list">
+        {{ $total := len $posts }}
+        {{ range $posts.GroupByParam "category" }}
+        {{ $pct := div (mul (len .Pages) 100) (cond (gt $total 0) $total 1) }}
+        <div class="bar-item">
+          <span>{{ .Key }}</span>
+          <span class="bar-track" aria-hidden="true"><i class="bar-fill" style="width:{{ $pct }}%"></i></span>
+          <span>{{ len .Pages }} 篇</span>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    <section class="chart">
+      <h2>每周发表</h2>
+      <div id="week-bars" class="bar-list"></div>
+    </section>
+    <section class="chart">
+      <h2>发表时段</h2>
+      <div id="hour-bars" class="bar-list"></div>
+    </section>
+    <section class="chart">
+      <h2>常写的主题</h2>
+      <div class="tag-wall">{{ range first 10 site.Taxonomies.tags.ByCount }}<a href="{{ partial "page-path.html" .Page }}">{{ .Page.LinkTitle }} <small>{{ .Count }}</small></a>{{ end }}</div>
+    </section>
+  </div>
+  <p style="margin-top:24px"><a class="ink-link" href="/desk.html">前往写作台起草新篇 →</a></p>
+</div></section>
+{{ end }}

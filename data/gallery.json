@@ -1,5 +1,21 @@
 [
   {
+    "name": "钟楼上的晨雾",
+    "file": "stationery/belltower-dawn.webp",
+    "w": 1280,
+    "h": 714,
+    "group": "港城",
+    "caption": "晨雾从莱顿钟楼与红瓦屋顶间浮起，金光落进海湾和石栏上的紫罗兰。"
+  },
+  {
+    "name": "玻璃花房与来信",
+    "file": "stationery/greenhouse-letters.webp",
+    "w": 1280,
+    "h": 714,
+    "group": "案头",
+    "caption": "晨光斜照进垂着紫藤的玻璃花房，铁艺圆桌上放着刚封好的信与一杯早茶。"
+  },
+  {
     "name": "暮色里的渡口",
     "file": "stationery/harbor-evening.webp",
     "w": 832,

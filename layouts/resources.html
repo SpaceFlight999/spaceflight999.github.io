@@ -1,1 +1,13 @@
-{{ define "main" }}<section class="inner-page"><div class="page-width archive-width"><header class="page-intro"><p class="hand">On the worktable</p><h1>{{ .Title }}</h1></header>{{ partial "group-filter.html" hugo.Data.resources }}<div class="resource-list">{{ range hugo.Data.resources }}<a href="{{ .url }}" data-group="{{ .group }}"><small>{{ .group }}</small><h2>{{ .name }}</h2><p>{{ .note }}</p><i aria-hidden="true">↗</i></a>{{ end }}</div></div></section>{{ end }}
+{{ define "main" }}
+<section class="inner-page"><div class="page-width archive-width">
+  <header class="page-banner banner-desk">
+    <div class="page-banner-content">
+      <p class="hand" lang="en">On the worktable</p>
+      <h1>{{ .Title }}</h1>
+      <p>手边常开的作品交互演示、开源仓库与查阅文档。</p>
+    </div>
+  </header>
+  {{ partial "group-filter.html" hugo.Data.resources }}
+  <div class="resource-list">{{ range hugo.Data.resources }}<a href="{{ .url }}" data-group="{{ .group }}"><small>{{ .group }}</small><h2>{{ .name }}</h2><p>{{ .note }}</p><i aria-hidden="true">↗</i></a>{{ end }}</div>
+</div></section>
+{{ end }}

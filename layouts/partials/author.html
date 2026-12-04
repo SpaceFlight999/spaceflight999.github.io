@@ -1,11 +1,58 @@
 <section class="author-strip page-width" aria-labelledby="author-caption">
-  <div class="author-intro">
+  <div class="author-card">
     <div class="author-identity">
-      <div><p class="hand" lang="en">From the writer</p><h2 id="author-caption">写信的人</h2></div>
+      <a class="author-avatar-ring" href="/about.html" aria-label="关于作者">
+        <img class="author-avatar" src="/assets/images/violet-avatar.webp" width="84" height="84" loading="lazy" alt="小站头像，正面的薇尔莉特水彩肖像。">
+      </a>
+      <div>
+        <p class="hand" lang="en">From the writer</p>
+        <h2 id="author-caption">写信的人</h2>
+      </div>
     </div>
-    <p>{{ site.Params.authorIntro }}</p><a class="ink-link" href="/about.html">读我的自述 →</a>
+    <p>{{ site.Params.authorIntro }}</p>
+    <a class="ink-link" href="/about.html">读我的自述 →</a>
   </div>
-  <div class="portal-links">{{ range slice (slice "/pictures.html" "图集与暗房" "看港城、案头和旅途的画") (slice "/apps.html" "工具与资源" "打开作品演示与常用工具") (slice "/dashboard.html" "站点仪表盘" "沿日历回看更新") (slice "/archive.html" "信件归档" "按年份和栏目找文章") }}<a href="{{ index . 0 }}"><strong>{{ index . 1 }}</strong><span>{{ index . 2 }}</span><i aria-hidden="true">↗</i></a>{{ end }}</div>
-  <div class="writer-topics"><span>常写的话题</span>{{ range first 6 site.Taxonomies.tags.ByCount }}<a href="{{ partial "page-path.html" .Page }}">#{{ .Page.LinkTitle }}</a>{{ end }}</div>
-  {{ with first 1 (where site.RegularPages "Section" "in" (slice "projects" "journal")).ByDate.Reverse }}{{ range . }}<details class="notice"><summary>最近更新 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time></summary><a href="{{ partial "page-path.html" . }}">{{ .Title }} →</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</details>{{ end }}{{ end }}
+
+  <div class="portal-links">
+    <a href="/pictures.html">
+      <span class="portal-icon"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg></span>
+      <strong>图集与暗房</strong>
+      <span>看港城、花房、案头和旅途的水彩画，亲手擦亮底片</span>
+      <i aria-hidden="true">↗</i>
+    </a>
+    <a href="/apps.html">
+      <span class="portal-icon"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>
+      <strong>工具与资源</strong>
+      <span>直达作品互动演示、桌面推演与常用建站文档</span>
+      <i aria-hidden="true">↗</i>
+    </a>
+    <a href="/dashboard.html">
+      <span class="portal-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+      <strong>站点仪表盘</strong>
+      <span>沿年度热力日历与栏目分布回看小站更新轨迹</span>
+      <i aria-hidden="true">↗</i>
+    </a>
+    <a href="/archive.html">
+      <span class="portal-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
+      <strong>信件归档</strong>
+      <span>按年份、栏目与标签检索每一封留存下来的手记</span>
+      <i aria-hidden="true">↗</i>
+    </a>
+  </div>
+
+  <div class="author-footer-bar">
+    <div class="writer-topics">
+      <span>常写的话题</span>
+      {{ range first 6 site.Taxonomies.tags.ByCount }}<a href="{{ partial "page-path.html" .Page }}">#{{ .Page.LinkTitle }}</a>{{ end }}
+    </div>
+    {{ with first 1 (where site.RegularPages "Section" "in" (slice "projects" "journal")).ByDate.Reverse }}{{ range . }}
+    <details class="notice">
+      <summary><i class="notice-dot" aria-hidden="true"></i>最近更新 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></summary>
+      <div class="notice-body">
+        <a href="{{ partial "page-path.html" . }}">{{ .Title }} →</a>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </details>
+    {{ end }}{{ end }}
+  </div>
 </section>

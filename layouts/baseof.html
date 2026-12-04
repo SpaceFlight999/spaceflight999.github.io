@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#33444a">
+  <meta name="theme-color" content="#faf6ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121520" media="(prefers-color-scheme: dark)">
   <meta name="description" content="{{ or .Description site.Params.description }}">
   <title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.subtitle }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <link rel="icon" href="/assets/post.svg" type="image/svg+xml">
@@ -25,17 +26,29 @@
   <header class="site-header"><div class="masthead page-width">
     <a class="brand" href="/index.html" aria-label="{{ site.Title }}，首页">
       <svg class="brand-quill" aria-hidden="true"><use href="#i-quill"/></svg>
-      <span class="brand-type"><strong>{{ site.Title }}</strong><small lang="en">A personal journal</small></span>
+      <span class="brand-type"><strong>{{ site.Title }}</strong><small lang="en">Letters in Bloom</small></span>
     </a>
-    <button type="button" id="menu-switch" aria-expanded="false" aria-controls="site-nav">栏目 ☰</button>{{ partial "navigation.html" . }}
+    <button type="button" id="menu-switch" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>栏目</span></button>
+    {{ partial "navigation.html" . }}
   </div></header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
   <footer class="site-footer"><div class="page-width">
     <a class="footer-name" href="/index.html">{{ site.Title }}</a>
     <a class="hand" href="{{ site.Params.github }}" lang="en">SpaceFlight999</a>
-    <a href="/directory.html">全站地图</a><a href="/privacy.html">隐私</a><a href="/index.xml">RSS</a><a class="footer-about" href="{{ partial "page-path.html" (site.GetPage "/about") }}">关于小站</a>
+    <a href="/directory.html">全站地图</a>
+    <a href="/privacy.html">隐私</a>
+    <a href="/index.xml">RSS</a>
+    <a class="footer-about" href="{{ partial "page-path.html" (site.GetPage "/about") }}">关于小站</a>
   </div></footer>
   {{ partial "search.html" . }}
+  <dialog id="image-lightbox" aria-label="大图预览">
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close" id="close-lightbox" aria-label="关闭大图"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <img id="lightbox-img" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
   {{ partial "listening.html" . }}
+  <button type="button" class="back-to-top js-only" id="back-to-top" aria-label="回到顶部" title="回到顶部"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
 </body>
 </html>

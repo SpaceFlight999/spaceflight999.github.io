@@ -1,34 +1,38 @@
 <section class="hero" aria-labelledby="greeting">
-        <div class="landscape" aria-hidden="true">
-          <div class="image-plane" id="painted-scene">
-            <img class="scene-sky" src="./assets/images/scene/sky.webp" width="1536" height="352" alt="">
-            <img class="scene-clouds" src="./assets/images/scene/clouds.webp" width="1320" height="340" alt="">
-            <div class="lake-layer">
-              <img class="lake-still" src="./assets/images/scene/water.webp" width="616" height="315" alt="">
-              <canvas class="lake-motion" width="616" height="315" hidden></canvas>
-            </div>
-            <img class="wallpaper scene-land" src="./assets/images/scene/land.webp" width="1536" height="1024" alt="" fetchpriority="high">
-            <div class="figure-layer">
-              <img class="figure-still" src="./assets/images/scene/figure.webp" width="704" height="913" alt="">
-              <canvas class="figure-motion" width="704" height="913" hidden></canvas>
-            </div>
-          </div>
-          <div class="petals"></div>
-        </div>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-inner page-width">
-          <div class="hero-copy">
-            <p class="hand hero-hand" lang="en">Letters in Bloom</p>
-            <h1 id="greeting" tabindex="-1"><span>见信好，</span><span>远方的朋友。</span></h1>
-            <p class="intro">案头常留一页空白。碰见想记下的事，就往上添几行。<wbr><span class="last-line">趁窗边还有天光，慢慢读。</span></p>
-            <a class="read-latest" href="{{ with (where site.RegularPages "Section" "journal").ByDate.Reverse }}{{ partial "page-path.html" (index . 0) }}{{ else }}#recent{{ end }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>拆开最新一封</span></a> <a class="meet-author" href="/about.html">认识作者 ↗</a>
-          </div>
-        </div>
-        <div class="scene-bar page-width">
-          <a class="scroll-cue" href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>向下看项目</a>
-          <div class="scene-tools js-only" role="group" aria-label="壁纸控制">
-            <button type="button" id="replay-scene" aria-label="重看入场" title="重看入场">↺</button><button type="button" id="motion-toggle" aria-label="暂停动态壁纸" title="暂停动态壁纸"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span class="motion-label">暂停动效</span></button>
-            <button type="button" id="scenery-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>只看风景</span></button>
-          </div>
-        </div>
-      </section>
+  <div class="landscape" aria-hidden="true">
+    <div class="image-plane" id="painted-scene">
+      <img class="scene-sky" src="./assets/images/scene/sky.webp" width="1536" height="352" alt="">
+      <img class="scene-clouds" src="./assets/images/scene/clouds.webp" width="1320" height="340" alt="">
+      <div class="lake-layer">
+        <img class="lake-still" src="./assets/images/scene/water.webp" width="616" height="315" alt="">
+        <canvas class="lake-motion" width="616" height="315" hidden></canvas>
+      </div>
+      <img class="wallpaper scene-land" src="./assets/images/scene/land.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="figure-layer">
+        <img class="figure-still" src="./assets/images/scene/figure.webp" width="704" height="913" alt="">
+        <canvas class="figure-motion" width="704" height="913" hidden></canvas>
+      </div>
+    </div>
+    <div class="petals"></div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner page-width">
+    <div class="hero-copy">
+      <div class="hero-eyebrow"><p class="hand hero-hand" lang="en">Letters in Bloom</p></div>
+      <h1 id="greeting" tabindex="-1"><span>见信好，</span><span>远方的朋友。</span></h1>
+      <p class="intro">案头常留一页空白。碰见想记下的事，就往上添几行。<wbr><span class="last-line">趁窗边还有天光，慢慢读。</span></p>
+      <div class="hero-cta">
+        <a class="read-latest" href="{{ with (where site.RegularPages "Section" "journal").ByDate.Reverse }}{{ partial "page-path.html" (index . 0) }}{{ else }}#recent{{ end }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>拆开最新一封</span></a>
+        <a class="meet-author" href="/about.html">认识作者 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="scene-bar page-width">
+    <a class="scroll-cue" href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>向下看项目</a>
+    <div class="scene-tools js-only" role="group" aria-label="壁纸控制">
+      <button type="button" id="replay-scene" aria-label="重看入场" title="重看入场"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg></button>
+      <button type="button" id="motion-toggle" aria-label="暂停动态壁纸" title="暂停动态壁纸"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span class="motion-label">暂停动效</span></button>
+      <button type="button" id="scenery-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>只看风景</span></button>
+    </div>
+  </div>
+</section>

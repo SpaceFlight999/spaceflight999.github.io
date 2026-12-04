@@ -1,15 +1,22 @@
 {{ $cases := hugo.Data.kochReplay }}
 <section id="koch-replay" class="koch-replay" aria-label="桌面任务推演" data-cases="{{ $cases | jsonify }}">
-  <div class="replay-heading"><strong>桌面推演</strong>
+  <div class="replay-heading">
+    <strong>桌面推演 · 工单模拟</strong>
     <label class="js-only">起始库存 <select aria-label="起始库存">{{ range $i, $case := $cases }}<option value="{{ $i }}">{{ $case.title }}</option>{{ end }}</select></label>
   </div>
-  <p>任务卡要红、黄各一块，蓝、绿各两块。翻一步，看取料位和目标位如何变化。</p>
+  <p class="replay-sub">任务卡要红、黄各一块，蓝、绿各两块。拖动或自动播放，观察左侧取料槽（S1–S4）与右侧接料工位（T1–T4）的层级联动。</p>
   <div class="replay-interactive" hidden>
-    <div class="replay-board"></div>
+    <div class="replay-arena">
+      <div class="replay-zone"><span class="replay-zone-label">取料区 · 料槽 (S1–S4)</span><div class="replay-zone-grid replay-sources"></div></div>
+      <div class="replay-bridge" aria-live="polite"><span>当前动作</span><strong class="replay-move-tag">就位</strong></div>
+      <div class="replay-zone"><span class="replay-zone-label">接料区 · 工位 (T1–T4)</span><div class="replay-zone-grid replay-targets"></div></div>
+    </div>
     <div class="replay-steps">
-      <button type="button" data-back aria-label="上一步">←</button>
+      <button type="button" data-play aria-pressed="false" aria-label="自动播放推演">▶ 自动演示</button>
+      <button type="button" data-back aria-label="上一步">← 上一步</button>
       <input type="range" min="0" value="0" step="1" aria-label="推演步骤">
-      <button type="button" data-forward aria-label="下一步">→</button>
+      <button type="button" data-forward aria-label="下一步">下一步 →</button>
+      <button type="button" data-reset aria-label="重置到起点">重置</button>
     </div>
     <output aria-live="polite"></output>
   </div>

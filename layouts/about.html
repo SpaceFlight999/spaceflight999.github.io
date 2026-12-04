@@ -3,14 +3,20 @@
   <div class="page-width about-layout">
     <div class="about-letter">
       <header class="page-intro author-identity">
-        <img class="author-avatar" src="/assets/images/violet-avatar.webp" width="104" height="104" alt="小站头像，正面的薇尔莉特水彩肖像。">
-        <h1>{{ .Title }}</h1>
+        <span class="author-avatar-ring">
+          <img class="author-avatar" src="/assets/images/violet-avatar.webp" width="104" height="104" alt="小站头像，正面的薇尔莉特水彩肖像。">
+        </span>
+        <div>
+          <p class="hand" lang="en">About the writer</p>
+          <h1>{{ .Title }}</h1>
+        </div>
       </header>
       <p class="about-lead">{{ site.Params.authorIntro }}</p>
       <div class="prose">{{ .Content }}</div>
       <nav class="author-addresses" aria-label="作者的其他入口">
         <a class="ink-link" href="{{ site.Params.github }}">我的 GitHub ↗</a>
         <a class="ink-link" href="/index.xml">订阅来信 ↗</a>
+        <a class="ink-link" href="/projects/index.html#repositories">查看公开仓库 →</a>
       </nav>
     </div>
     <figure class="about-picture about-print">
@@ -20,7 +26,7 @@
     </figure>
   </div>
   <div class="page-width about-postscript">
-    {{ with first 2 (where site.RegularPages "Section" "journal").ByDate.Reverse }}
+    {{ with first 3 (where site.RegularPages "Section" "journal").ByDate.Reverse }}
       <div class="about-post-heading"><h2>最近的手记</h2><a class="ink-link" href="/archive.html">翻阅归档 →</a></div>
       <ul>{{ range . }}<li><a href="{{ partial "page-path.html" . }}"><span>{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></a></li>{{ end }}</ul>
     {{ end }}
