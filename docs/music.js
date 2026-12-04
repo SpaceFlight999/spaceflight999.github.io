@@ -68,17 +68,22 @@
     face();
     progress();
   }
-  toggle.onclick = () => {
-    if (audio.paused) {
+  async function setPlaying(play) {
+    if (play) {
       if (audio.ended || (Number.isFinite(audio.duration) && audio.currentTime >= audio.duration - 0.05)) audio.currentTime = 0;
-      start();
+      await start();
     } else {
       wantsMusic = false;
       waitingForGesture = false;
       audio.pause();
     }
     remember();
-  };
+    return !audio.paused;
+  }
+  toggle.onclick = () => setPlaying(audio.paused);
+  dock.addEventListener("listening:request", event => {
+    event.detail.result = setPlaying(event.detail.play);
+  });
   expand.onclick = () => {
     const open = !dock.classList.contains("expanded");
     dock.classList.toggle("expanded", open);

@@ -1,0 +1,22 @@
+<aside id="messenger" aria-label="薇尔莉特" hidden>
+  <button type="button" class="letter-perch" aria-label="给薇尔莉特递一封信" aria-controls="violet-letter" aria-expanded="false" title="给薇尔莉特递一封信">
+    <img src="/assets/images/violet-letter.webp" alt="" width="84" height="172">
+  </button>
+  <section id="violet-letter" aria-labelledby="letter-name" hidden>
+    <header><div><small>自动手记人偶</small><strong id="letter-name">薇尔莉特</strong></div>
+      <button type="button" class="letter-sound" aria-label="桌宠音效" aria-pressed="true">音效开</button>
+      <button type="button" class="letter-close" aria-label="收起对话">×</button></header>
+    <div class="letter-reply" aria-live="polite" aria-atomic="true">您好，我是薇尔莉特。信纸已经备好了。您想写些什么？</div>
+    <div class="letter-prompts" aria-label="可以这样问">
+      <button type="button">挑一篇手记</button><button type="button">看看项目</button><button type="button">写信怎么开头</button>
+    </div>
+    <form><input aria-label="写给薇尔莉特" placeholder="写下您想问的事……" maxlength="140" autocomplete="off" required>
+      <button type="submit">寄出</button></form>
+  </section>
+  <template>
+    {{ range where site.RegularPages "Section" "in" (slice "projects" "journal") }}
+    <a href="{{ partial "page-path.html" . }}" data-section="{{ .Section }}" data-key="{{ .File.ContentBaseName }}" data-description="{{ .Description }}">{{ .Title }}</a>
+    {{ end }}
+    {{ with site.GetPage "/about" }}<a href="{{ partial "page-path.html" . }}" data-section="author" data-description="{{ site.Params.authorIntro }}">{{ .Title }}</a>{{ end }}
+  </template>
+</aside>

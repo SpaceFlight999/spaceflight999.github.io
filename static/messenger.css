@@ -1,0 +1,70 @@
+#messenger {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 42px);
+  z-index: 43;
+  color: var(--ink);
+  font: .92rem/1.65 var(--serif);
+}
+#messenger[hidden], #violet-letter[hidden], .scenery-only #messenger { display: none; }
+@media (min-width: 601px) {
+  .home-page:not(.scenery-only):has(#messenger:not([hidden])) .scene-tools {
+    /* Leave a clear lane for the character where the centered toolbar reaches the right edge. */
+    margin-right: max(0px, calc(32px + clamp(78px, 7.5vw, 108px) - (100vw - 100%) / 2));
+  }
+}
+#messenger button { color: inherit; cursor: pointer; }
+.letter-perch { display: block; background: none; border: 0; padding: 3px; }
+.letter-perch img {
+  display: block; width: clamp(78px, 7.5vw, 108px); height: auto; aspect-ratio: 253/476; object-fit: contain; pointer-events: none;
+  filter: drop-shadow(0 3px 3px rgba(31,24,37,.3));
+  transform-origin: 50% 96%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter-perch img[data-pose="offer"] { animation: offer-letter .75s ease-out; }
+  .letter-perch img[data-pose="skip"] { animation: skip-aside .72s ease-in-out; }
+  .letter-perch img[data-pose="wink"] { animation: hug-letter .85s ease-out; }
+}
+@keyframes offer-letter {
+  0% { transform: translateY(1px) rotate(2deg); }
+  42% { transform: translate(-4px, -1px) rotate(-4deg); }
+}
+@keyframes skip-aside {
+  12% { transform: scale(1.04,.95) rotate(2deg); }
+  43% { transform: translate(-11px,-14px) rotate(-8deg); }
+  72% { transform: translateX(-5px) scale(1.04,.96) rotate(3deg); }
+}
+@keyframes hug-letter {
+  30% { transform: rotate(5deg) scale(.98,1.02); }
+  65% { transform: rotate(-2deg); }
+}
+#violet-letter {
+  position: absolute; right: 0; bottom: calc(100% + 6px);
+  width: min(316px, calc(100vw - 32px)); max-height: calc(100dvh - 295px);
+  overflow: auto; overscroll-behavior: contain; padding: 16px 18px 12px;
+  border-radius: 4px 12px 4px 4px; background: var(--surface); box-shadow: var(--shadow-lg);
+  border-top: 3px solid var(--brass);
+}
+#violet-letter header, #violet-letter form, .letter-prompts { display: flex; align-items: center; gap: 6px; }
+#violet-letter header { justify-content: space-between; }
+#violet-letter header small { display: block; color: var(--muted); font-size: .68rem; letter-spacing: .2em; }
+#letter-name { font-size: 1.2rem; font-weight: 600; }
+#violet-letter button { background: transparent; border: 0; font: inherit; }
+#violet-letter .letter-close { align-self: flex-start; font: 1.3rem/1 var(--sans); min-width: 36px; min-height: 36px; }
+#violet-letter .letter-sound { margin-left: auto; padding: 5px 8px; color: var(--muted); font: .75rem/1.5 var(--sans); }
+.letter-reply { margin: 12px 0; overflow-wrap: anywhere; }
+.letter-reply a { display: block; color: var(--violet); text-decoration: underline; text-underline-offset: .2em; }
+.letter-prompts { flex-wrap: wrap; }
+#violet-letter .letter-prompts button { padding: 4px 7px; background: var(--violet-soft); border-radius: 3px; font-size: .78rem; }
+#violet-letter form { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 6px; }
+#violet-letter input { flex: 1; min-width: 0; font: inherit; background: transparent; color: inherit; border: 0; padding: 7px 2px; }
+#violet-letter form button { color: var(--violet); padding: 6px; }
+#messenger :focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; }
+@media (max-width: 600px) {
+  #messenger { right: max(10px, env(safe-area-inset-right)); }
+  .letter-perch img { width: 56px; }
+  #violet-letter input { font-size: 16px; }
+}
+@media (max-height: 450px) {
+  #violet-letter { bottom: 0; right: 100%; width: min(316px, calc(100vw - 145px)); max-height: calc(100dvh - 80px); }
+}

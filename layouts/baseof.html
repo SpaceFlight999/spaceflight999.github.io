@@ -18,6 +18,8 @@
   {{ if .IsHome }}<script defer src="/wallpaper.js"></script>{{ end }}
   <script defer src="/journal.js"></script><script defer src="/explore.js"></script>
   <script defer src="/music.js"></script><script defer src="/pointer.js"></script>
+  <link rel="stylesheet" href="/messenger.css">
+  <script defer src="/messenger.js"></script>
   {{ if or (in (slice "projects" "journal") .Section) (eq .Layout "bookmarks") }}<script defer src="/reader.js"></script>{{ end }}
 </head>
 <body class="{{ if .IsHome }}home-page scene-idle{{ else }}paper-header{{ end }}">
@@ -49,6 +51,7 @@
     </div>
   </dialog>
   {{ partial "listening.html" . }}
+  {{ partial "messenger.html" . }}
   <button type="button" class="back-to-top js-only" id="back-to-top" aria-label="回到顶部" title="回到顶部"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
 </body>
 </html>
