@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 105">
+  <defs>
+    <linearGradient id="paper" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ffe5ac"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".2" y2="1">
+      <stop stop-color="#f4fcff"/><stop offset="1" stop-color="#95c6e8"/>
+    </linearGradient>
+    <pattern id="edge" width="23" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)">
+      <path fill="#ce4436" d="M0 0h7v14H0z"/><path fill="#28578a" d="M11 0h7v14h-7z"/>
+    </pattern>
+  </defs>
+  <g stroke="#634b42" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M4 5 176 40 46 51Z" fill="url(#paper)"/>
+    <path d="M46 51 176 40 58 98Z" fill="#7897b7"/>
+    <path d="M58 98 70 65 176 40Z" fill="#314769"/>
+    <path d="M17 81 176 40 81 92Z" fill="url(#fold)"/>
+    <path d="M17 81 176 40 81 85Z" fill="url(#paper)" stroke-width=".8"/>
+  </g>
+  <path d="M15 11 117 32 25 21Z" fill="url(#edge)"/>
+  <path d="M30 79 146 51 85 79Z" fill="url(#edge)"/>
+  <path d="M46 49 158 41 45 52ZM21 80 170 42 73 70Z" fill="white"/>
+  <path d="M27 84 70 90 37 84" stroke="#fff7da" fill="none"/>
+</svg>

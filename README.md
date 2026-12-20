@@ -12,6 +12,10 @@
 - 写作台自动在当前浏览器保存一份草稿，可导出带标题、日期和栏目的 Markdown 文件。要让作者从写作台直达 GitHub 编辑器，请在 `[params]` 填写 `repository`（仓库的完整 GitHub 地址）和 `branch`（默认 main）。
 - 已分享过的文件名宜保留。项目和手记都有独立的 HTML 地址，站内链接适用于 GitHub Pages 项目子目录，也能从本地文件打开。
 
+## 风邮航线
+
+导航中的「小游戏」打开独立页面 `docs/airmail.html`，支持本地打开。游戏《风邮航线》使用 `content/airmail.md`、`layouts/airmail.html`、`static/airmail.css`、`static/airmail.js` 和 `static/airmail-puzzles.js`。委托、回信与同行手记为原创同人支线，封面与头像根据已有角色插画生成。存档以 `bloom:airmail:1` 为键保存在当前浏览器。游戏无需额外服务。
+
 ## 发布到 GitHub Pages
 
 构建后将源码和 `docs/` 一同保存到目标仓库。在仓库 **Settings → Pages** 中选择 **Deploy from a branch**，选择 **main** 和 **/docs**。生成目录中随附 `.nojekyll`。[GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

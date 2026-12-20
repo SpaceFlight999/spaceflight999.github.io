@@ -1,4 +1,10 @@
 /* ========== NAVIGATION DROPDOWNS & MOBILE MENU ========== */
+@media (min-width: 821px) and (max-width: 1060px) {
+  .masthead .main-nav { gap: 2px; }
+  .masthead .main-nav > a, .masthead .nav-group summary { padding-inline: 7px; }
+  .masthead .brand-type small { display: none; }
+  .masthead .brand-type strong { white-space: nowrap; }
+}
 #menu-switch {
   display: none;
   align-items: center;
