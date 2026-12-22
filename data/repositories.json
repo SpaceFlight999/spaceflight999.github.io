@@ -1,5 +1,11 @@
 [
   {
+    "name": "jiangpan-changjiang-yuketang",
+    "language": "JavaScript",
+    "updated": "2026-12-22",
+    "fork": false
+  },
+  {
     "name": "Koch_ACT",
     "language": "Python",
     "updated": "2026-11-25",

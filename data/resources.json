@@ -1,5 +1,11 @@
 [
   {
+    "name": "江畔 · 长江雨课堂助手",
+    "group": "本站作品",
+    "url": "/projects/jiangpan.html",
+    "note": "v1.3.0 油猴脚本，连播不耗额度，支持 DeepSeek/Gemini 连续自主答题与完整用户手册。"
+  },
+  {
     "name": "MIMIR 十分钟演示",
     "group": "本站作品",
     "url": "/demos/mimir.html",

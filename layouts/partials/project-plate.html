@@ -17,6 +17,16 @@
 {{ else }}
 <figure class="work-plate"><img class="mimir-frame" src="/assets/images/mimir-research.jpg" width="1600" height="810" loading="lazy" alt="MIMIR 研究工作区，左侧列出研究、论文和文稿，右侧输入研究问题。"><figcaption>MIMIR 场景演示中的研究工作区。</figcaption></figure>
 {{ end }}
+{{ else if eq $project.Params.plate "jiangpan" }}
+<figure class="work-plate">
+  {{ if .showCover }}
+  <img src="/assets/images/jiangpan/cover.webp" width="1200" height="900" loading="lazy" alt="江畔 v1.3.0 实机面板展示，左侧是浅色课程连播面板，右侧是完成十道样题去重后的文字练习面板。">
+  <figcaption>江畔 v1.3.0 实机面板。左侧连播控制，右侧本地去重与 AI 连续答题（模拟课程渲染，无密钥）。</figcaption>
+  {{ else }}
+  <img src="/assets/images/jiangpan/detail.webp" width="1200" height="820" alt="左侧是深色模式下的课程连播面板，右侧展开了 DeepSeek 与 Gemini 模型 API 设置。">
+  <figcaption>深色连播模式与模型接口设置，密钥仅保存于本机油猴存储。</figcaption>
+  {{ end }}
+</figure>
 {{ else }}{{ with $project.Params.image }}
 <figure class="work-plate"><img src="{{ printf "/%s" (strings.TrimPrefix "/" .) }}" loading="lazy" alt="{{ $project.Params.alt }}"></figure>
 {{ end }}{{ end }}
