@@ -50,6 +50,7 @@ plate = "jiangpan"
 
 ## 安装与文档
 
-仓库已公开，直接下载 `changjiang-tampermonkey.zip`（不用解压），在 Edge 篡改猴的「管理面板 → 实用工具 → 导入」即可完成安装或覆盖升级。完整分发包 `jiangpan-changjiang-v1.3.0-release.zip` 中附带脚本、导入包和详细的[中文用户手册](https://github.com/SpaceFlight999/jiangpan-changjiang-yuketang/blob/main/docs/USER_MANUAL.md)。
+- **Windows · Edge（篡改猴）**：下载 `changjiang-tampermonkey.zip`（不用解压），在篡改猴的「管理面板 → 实用工具 → 导入」直接导入安装或覆盖升级。完整分发包 `jiangpan-changjiang-v1.3.0-release.zip` 附带脚本、导入包和详细的[中文用户手册](https://github.com/SpaceFlight999/jiangpan-changjiang-yuketang/blob/main/docs/USER_MANUAL.md)。
+- **iOS / iPadOS · Safari（Stay / Userscripts / Tampermonkey）**：单独提供适配版 `changjiang-ios-safari.user.js` 与 `jiangpan-ios-safari-v1.3.0.zip`，支持 `GM_*` 与异步 `GM.*` 接口、无扩展存储时降级 `localStorage`，默认收起为悬浮胶囊并避开安全区，输入框保持 `16px` 防自动放大，视频默认静音并补齐 `playsinline`。详情见 [iOS Safari 使用手册](https://github.com/SpaceFlight999/jiangpan-changjiang-yuketang/blob/main/docs/IOS_SAFARI_MANUAL.md)（可直接复制[直链安装](https://raw.githubusercontent.com/SpaceFlight999/jiangpan-changjiang-yuketang/main/changjiang-ios-safari.user.js)）。
 
-发版前在 Microsoft Edge `159.0.4402.72` 上跑完了 **37 项自动化回归测试**，并在隔离的 Edge 159 + Tampermonkey `5.5.1` 环境验证了 ZIP 直接导入、跨整页连播、内嵌练习预填及本课记忆命中，均 0 报错通过。
+发版前在 Microsoft Edge `159.0.4402.72` 上跑完了桌面版 **37 项** 与 iOS Safari 仿真 **5 项**自动化回归测试，并在隔离的 Edge 159 + Tampermonkey `5.5.1` 环境验证了 ZIP 直接导入、跨整页连播、内嵌练习预填及本课记忆命中，均 0 报错通过。iOS 真机锁屏与扩展授权仍需在手机/平板上实测确认。
